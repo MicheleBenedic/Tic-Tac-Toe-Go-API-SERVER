@@ -1,0 +1,5 @@
+alias build="go build ./..."
+alias test="go test ./..."
+alias push="./gitpush.sh"
+alias lconf="git config --local --add include.path ../.gitconfig"
+alias sconf="git config --local --list"

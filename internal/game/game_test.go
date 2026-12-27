@@ -1,7 +1,3 @@
-/* Verifica che la mossa venga registrata correttamente.
-Rileva e rifiuta mosse illegali restituendo errore o valore booleano.
-Verifica il comportamento in caso di sovrascrittura o indice fuori limite. */
-
 package game
 
 import "testing"
@@ -23,30 +19,25 @@ func TestIsValidMove(t *testing.T) {
 	board := [BOARD_SIZE][BOARD_SIZE]rune{}
 	init_board(&board)
 
-	// caso 1: cella vuota e dentro il bordo -> valida
 	if !IsValidMove(board, 0, 0) {
 		t.Fatal("expected move (0,0) to be valid on an empty board")
 	}
 
-	// caso 2: cella occupata -> non valida
 	board[0][0] = 'X'
 	if IsValidMove(board, 0, 0) {
 		t.Fatal("expected move (0,0) to be invalid when already occupied")
 	}
 
-	// caso 3: riga fuori range -> non valida
 	if IsValidMove(board, BOARD_SIZE, 0) {
 		t.Fatal("expected move outside board row to be invalid")
 	}
 
-	// caso 4: colonna fuori range -> non valida
 	if IsValidMove(board, 0, BOARD_SIZE) {
 		t.Fatal("expected move outside board column to be invalid")
 	}
 }
 
 func TestVictoryX(t *testing.T) {
-	/* Es: "una riga completa di X deve risultare come vittoria di X". */
 	board := [BOARD_SIZE][BOARD_SIZE]rune{}
 	board[0][0] = 'X'
 	board[0][1] = 'X'

@@ -1,0 +1,4 @@
+[alias]
+    ads = !git add . && git status
+    branches = branch -a
+    tree = log --graph --oneline --all --decorate
