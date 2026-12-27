@@ -2,3 +2,5 @@
     ads = !git add . && git status
     branches = branch -a
     tree = log --graph --oneline --all --decorate
+	zenlog = log --no-decorate --pretty=format:'%C(dim)%h%C(reset)  %s  %C(dim)· %ar%C(reset)'
+
