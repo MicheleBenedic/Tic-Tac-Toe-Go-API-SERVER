@@ -1,8 +1,12 @@
 # Directories
 tttc/
 .github/
+docs/
+
 # Files
 info.md
 project_roadmap.html
 research.md
-docs/
+.gitconfig
+.project.profile
+.gitpush.sh
