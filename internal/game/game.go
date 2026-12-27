@@ -11,6 +11,28 @@ type action struct {
 
 type Board [BOARD_SIZE][BOARD_SIZE]rune
 
+func NewBoard() Board {
+	var b Board
+	for row := range b {
+		for col := range b[row] {
+			b[row][col] = ' '
+		}
+	}
+	return b
+}
+
+func AvailableMoves(b Board) []action {
+	var moves []action
+	for row := 0; row < BOARD_SIZE; row++ {
+		for col := 0; col < BOARD_SIZE; col++ {
+			if b[row][col] == ' ' {
+				moves = append(moves, action{row, col})
+			}
+		}
+	}
+	return moves
+}
+
 func IsValidMove(board [BOARD_SIZE][BOARD_SIZE]rune, row int, col int) bool {
 	// Check if row and col are within bounds
 	if row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE {
