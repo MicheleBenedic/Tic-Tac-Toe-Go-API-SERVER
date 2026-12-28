@@ -2,18 +2,16 @@ package game
 
 import (
 	"fmt"
-
-	"github.com/MicheleBenedic/go-ttt/internal/cli"
 )
 
-const BOARD_SIZE int = 3
+const BoardSize int = 3
 
 type Action struct {
 	Row int
 	Col int
 }
 
-type Board [BOARD_SIZE][BOARD_SIZE]rune
+type Board [BoardSize][BoardSize]rune
 
 func NewBoard() Board {
 	var b Board
@@ -27,8 +25,8 @@ func NewBoard() Board {
 
 func AvailableMoves(b Board) []Action {
 	var moves []Action
-	for row := 0; row < BOARD_SIZE; row++ {
-		for col := 0; col < BOARD_SIZE; col++ {
+	for row := 0; row < BoardSize; row++ {
+		for col := 0; col < BoardSize; col++ {
 			if b[row][col] == ' ' {
 				moves = append(moves, Action{row, col})
 			}
@@ -37,39 +35,24 @@ func AvailableMoves(b Board) []Action {
 	return moves
 }
 
-func IsValidMove(board [BOARD_SIZE][BOARD_SIZE]rune, row int, col int) bool {
+func IsValidMove(board Board, row int, col int) bool {
 	// Check if row and col are within bounds
-	if row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE {
+	if row < 0 || row >= BoardSize || col < 0 || col >= BoardSize {
 		return false
 	}
 	// Check if cell is empty
 	return board[row][col] == ' '
 }
 
-func init_board(board *[BOARD_SIZE][BOARD_SIZE]rune) {
-	for row := 0; row < BOARD_SIZE; row++ {
-		for col := 0; col < BOARD_SIZE; col++ {
+func InitBoard(board *Board) {
+	for row := 0; row < BoardSize; row++ {
+		for col := 0; col < BoardSize; col++ {
 			board[row][col] = ' '
 		}
 	}
 }
 
-func print_board(board [BOARD_SIZE][BOARD_SIZE]rune) {
-	for row := 0; row < BOARD_SIZE; row++ {
-		for col := 0; col < BOARD_SIZE; col++ {
-			fmt.Println(" %c ", board[row][col])
-			if col < BOARD_SIZE-1 {
-				fmt.Print("-----------\n")
-			}
-		}
-		if row < BOARD_SIZE-1 {
-			fmt.Print("-----------\n")
-		}
-	}
-	fmt.Println()
-}
-
-func player_number(marker rune) int {
+func PlayerNumber(marker rune) int {
 	if marker == 'X' {
 		return 1
 	} else {
@@ -77,31 +60,8 @@ func player_number(marker rune) int {
 	}
 }
 
-func player_move(marker rune, board [BOARD_SIZE][BOARD_SIZE]rune) {
-	print_board(board)
-	fmt.Printf("Player %d (%c), insert the coordinates of your move:\n",
-		player_number(marker), marker)
-
-	for {
-		var move Action
-
-		if !cli.ReadIndex("row (0-2)", &move.Row) ||
-			!cli.ReadIndex("column (0-2)", &move.Col) {
-			fmt.Println("Coordinates not available, try again.")
-			continue
-		}
-		if !IsValidMove(board, move.Row, move.Col) {
-			fmt.Println("Square already occupied or invalid coordinates, insert new coordinates.")
-			continue
-		}
-
-		board[move.Row][move.Col] = marker
-		return
-	}
-}
-
 func ApplyMove(b *Board, m Action, marker rune) error {
-	if (m.Row < BOARD_SIZE && m.Row >= 0) && (m.Col < BOARD_SIZE && m.Col >= 0) {
+	if (m.Row < BoardSize && m.Row >= 0) && (m.Col < BoardSize && m.Col >= 0) {
 		if b[m.Row][m.Col] == ' ' {
 			b[m.Row][m.Col] = marker
 			return nil
@@ -113,8 +73,8 @@ func ApplyMove(b *Board, m Action, marker rune) error {
 	}
 }
 
-func winner(board [BOARD_SIZE][BOARD_SIZE]rune) rune {
-	for i := 0; i < BOARD_SIZE; i++ {
+func Winner(board Board) rune {
+	for i := 0; i < BoardSize; i++ {
 		if board[i][0] != ' ' && board[i][0] == board[i][1] && board[i][1] == board[i][2] {
 			return board[i][0]
 		}
@@ -132,9 +92,9 @@ func winner(board [BOARD_SIZE][BOARD_SIZE]rune) rune {
 	return ' '
 }
 
-func board_full(board [BOARD_SIZE][BOARD_SIZE]rune) bool {
-	for row := 0; row < BOARD_SIZE; row++ {
-		for col := 0; col < BOARD_SIZE; col++ {
+func BoardFull(board Board) bool {
+	for row := 0; row < BoardSize; row++ {
+		for col := 0; col < BoardSize; col++ {
 			if board[row][col] == ' ' {
 				return false
 			}
@@ -143,11 +103,11 @@ func board_full(board [BOARD_SIZE][BOARD_SIZE]rune) bool {
 	return true
 }
 
-func IsGameFinished(board [BOARD_SIZE][BOARD_SIZE]rune) bool {
+func IsGameFinished(board Board) bool {
 	// Verifica se c'è un vincitore
-	if winner(board) != ' ' {
+	if Winner(board) != ' ' {
 		return true
 	}
 	// Verifica se la board è piena (pareggio)
-	return board_full(board)
+	return BoardFull(board)
 }
