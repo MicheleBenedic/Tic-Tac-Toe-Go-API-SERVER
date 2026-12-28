@@ -1,6 +1,10 @@
 package game
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/MicheleBenedic/go-ttt/internal/cli"
+)
 
 const BOARD_SIZE int = 3
 
@@ -65,27 +69,6 @@ func print_board(board [BOARD_SIZE][BOARD_SIZE]rune) {
 	fmt.Println()
 }
 
-func read_index(label string, out *int) bool {
-	var input string
-	fmt.Print(label + ": ")
-	_, err := fmt.Scanln(&input)
-	if err != nil {
-		return false
-	}
-
-	var value int
-	_, err = fmt.Sscanf(input, "%d", &value)
-	if err != nil {
-		return false
-	}
-	if value < 0 || value >= BOARD_SIZE {
-		return false
-	}
-
-	*out = value
-	return true
-}
-
 func player_number(marker rune) int {
 	if marker == 'X' {
 		return 1
@@ -102,8 +85,8 @@ func player_move(marker rune, board [BOARD_SIZE][BOARD_SIZE]rune) {
 	for {
 		var move action
 
-		if !read_index("row (0-2)", &move.row) ||
-			!read_index("column (0-2)", &move.col) {
+		if !cli.ReadIndex("row (0-2)", &move.row) ||
+			!cli.ReadIndex("column (0-2)", &move.col) {
 			fmt.Println("Coordinates not available, try again.")
 			continue
 		}

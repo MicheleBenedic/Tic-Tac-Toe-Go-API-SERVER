@@ -2,5 +2,6 @@
 
 ## PROJECT BRIEF DESCRIPTION
 
-A natural evolution of the C implementation of the TIC-TAC-TOE CLI game suggested by META AI to enhance
+A natural evolution of my C implementation of the TIC-TAC-TOE CLI game 
+suggested by META AI to enhance
 my skills as a developer
