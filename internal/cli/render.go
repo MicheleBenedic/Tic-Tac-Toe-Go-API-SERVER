@@ -2,19 +2,21 @@ package cli
 
 import (
 	"fmt"
+
+	"github.com/MicheleBenedic/go-ttt/internal/game"
 )
 
-const BOARD_SIZE int = 3
+const BoardSize int = 3
 
-func PrintBoard(b [BOARD_SIZE][BOARD_SIZE]rune) {
-	for row := 0; row < BOARD_SIZE; row++ {
-		for col := 0; col < BOARD_SIZE; col++ {
-			fmt.Println(" %c ", b[row][col])
-			if col < BOARD_SIZE-1 {
-				fmt.Print("-----------\n")
+func PrintBoard(b game.Board) {
+	for row := 0; row < BoardSize; row++ {
+		for col := 0; col < BoardSize; col++ {
+			fmt.Printf(" %c ", b[row][col])
+			if col < BoardSize-1 {
+				fmt.Print("|")
 			}
 		}
-		if row < BOARD_SIZE-1 {
+		if row < BoardSize-1 {
 			fmt.Print("-----------\n")
 		}
 	}
@@ -34,10 +36,33 @@ func ReadIndex(label string, out *int) bool {
 	if err != nil {
 		return false
 	}
-	if value < 0 || value >= BOARD_SIZE {
+	if value < 0 || value >= BoardSize {
 		return false
 	}
 
 	*out = value
 	return true
+}
+
+func PlayerMove(marker rune, board *game.Board) {
+	PrintBoard(*board)
+	fmt.Printf("Player %d (%c), insert the coordinates of your move:\n",
+		game.PlayerNumber(marker), marker)
+
+	for {
+		var move game.Action
+
+		if !ReadIndex("row (0-2)", &move.Row) ||
+			!ReadIndex("column (0-2)", &move.Col) {
+			fmt.Println("Coordinates not available, try again.")
+			continue
+		}
+		if !game.IsValidMove(*board, move.Row, move.Col) {
+			fmt.Println("Square already occupied or invalid coordinates, insert new coordinates.")
+			continue
+		}
+
+		board[move.Row][move.Col] = marker
+		return
+	}
 }
