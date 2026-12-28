@@ -8,9 +8,9 @@ import (
 
 const BOARD_SIZE int = 3
 
-type action struct {
-	row int
-	col int
+type Action struct {
+	Row int
+	Col int
 }
 
 type Board [BOARD_SIZE][BOARD_SIZE]rune
@@ -25,12 +25,12 @@ func NewBoard() Board {
 	return b
 }
 
-func AvailableMoves(b Board) []action {
-	var moves []action
+func AvailableMoves(b Board) []Action {
+	var moves []Action
 	for row := 0; row < BOARD_SIZE; row++ {
 		for col := 0; col < BOARD_SIZE; col++ {
 			if b[row][col] == ' ' {
-				moves = append(moves, action{row, col})
+				moves = append(moves, Action{row, col})
 			}
 		}
 	}
@@ -83,25 +83,34 @@ func player_move(marker rune, board [BOARD_SIZE][BOARD_SIZE]rune) {
 		player_number(marker), marker)
 
 	for {
-		var move action
+		var move Action
 
-		if !cli.ReadIndex("row (0-2)", &move.row) ||
-			!cli.ReadIndex("column (0-2)", &move.col) {
+		if !cli.ReadIndex("row (0-2)", &move.Row) ||
+			!cli.ReadIndex("column (0-2)", &move.Col) {
 			fmt.Println("Coordinates not available, try again.")
 			continue
 		}
-		if !IsValidMove(board, move.row, move.col) {
+		if !IsValidMove(board, move.Row, move.Col) {
 			fmt.Println("Square already occupied or invalid coordinates, insert new coordinates.")
 			continue
 		}
 
-		board[move.row][move.col] = marker
+		board[move.Row][move.Col] = marker
 		return
 	}
 }
 
-func ApplyMove(b *Board, m action, marker rune) error {
-
+func ApplyMove(b *Board, m Action, marker rune) error {
+	if (m.Row < BOARD_SIZE && m.Row >= 0) && (m.Col < BOARD_SIZE && m.Col >= 0) {
+		if b[m.Row][m.Col] == ' ' {
+			b[m.Row][m.Col] = marker
+			return nil
+		} else {
+			return fmt.Errorf("This tile is already occupied")
+		}
+	} else {
+		return fmt.Errorf("Unavailable coordinates, you went out of bounds!")
+	}
 }
 
 func winner(board [BOARD_SIZE][BOARD_SIZE]rune) rune {

@@ -2,13 +2,11 @@ package cli
 
 import (
 	"fmt"
-
-	"github.com/MicheleBenedic/go-ttt/internal/game"
 )
 
 const BOARD_SIZE int = 3
 
-func PrintBoard(b game.Board) {
+func PrintBoard(b [BOARD_SIZE][BOARD_SIZE]rune) {
 	for row := 0; row < BOARD_SIZE; row++ {
 		for col := 0; col < BOARD_SIZE; col++ {
 			fmt.Println(" %c ", b[row][col])
