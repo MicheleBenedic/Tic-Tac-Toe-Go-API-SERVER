@@ -1,7 +1,11 @@
 # Directories
 tttc/
-.github/
+info_personali/
+
 # Files
 info.md
 project_roadmap.html
 research.md
+.gitconfig
+.project.profile
+gitpush.sh
