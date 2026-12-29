@@ -44,14 +44,6 @@ func IsValidMove(board Board, row int, col int) bool {
 	return board[row][col] == ' '
 }
 
-func InitBoard(board *Board) {
-	for row := 0; row < BoardSize; row++ {
-		for col := 0; col < BoardSize; col++ {
-			board[row][col] = ' '
-		}
-	}
-}
-
 func PlayerNumber(marker rune) int {
 	if marker == 'X' {
 		return 1

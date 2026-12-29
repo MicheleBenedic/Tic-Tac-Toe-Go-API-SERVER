@@ -2,9 +2,8 @@ package game
 
 import "testing"
 
-func TestInitBoardVoidCells(t *testing.T) {
-	board := Board{}
-	InitBoard(&board)
+func TestNewBoardVoidCells(t *testing.T) {
+	board := NewBoard()
 
 	for row := 0; row < BoardSize; row++ {
 		for col := 0; col < BoardSize; col++ {
@@ -16,8 +15,7 @@ func TestInitBoardVoidCells(t *testing.T) {
 }
 
 func TestIsValidMove(t *testing.T) {
-	board := Board{}
-	InitBoard(&board)
+	board := NewBoard()
 
 	if !IsValidMove(board, 0, 0) {
 		t.Fatal("expected move (0,0) to be valid on an empty board")

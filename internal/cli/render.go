@@ -6,17 +6,16 @@ import (
 	"github.com/MicheleBenedic/go-ttt/internal/game"
 )
 
-const BoardSize int = 3
-
 func PrintBoard(b game.Board) {
-	for row := 0; row < BoardSize; row++ {
-		for col := 0; col < BoardSize; col++ {
+	for row := 0; row < game.BoardSize; row++ {
+		for col := 0; col < game.BoardSize; col++ {
 			fmt.Printf(" %c ", b[row][col])
-			if col < BoardSize-1 {
+			if col < game.BoardSize-1 {
 				fmt.Print("|")
 			}
 		}
-		if row < BoardSize-1 {
+		fmt.Print("\n")
+		if row < game.BoardSize-1 {
 			fmt.Print("-----------\n")
 		}
 	}
@@ -36,7 +35,7 @@ func ReadIndex(label string, out *int) bool {
 	if err != nil {
 		return false
 	}
-	if value < 0 || value >= BoardSize {
+	if value < 0 || value >= game.BoardSize {
 		return false
 	}
 
@@ -62,7 +61,7 @@ func PlayerMove(marker rune, board *game.Board) {
 			continue
 		}
 
-		board[move.Row][move.Col] = marker
+		game.ApplyMove(board, move, marker)
 		return
 	}
 }
