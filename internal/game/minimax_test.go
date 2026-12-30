@@ -188,3 +188,58 @@ func TestMinimaxLastMove(t *testing.T) {
 		t.Fatal("expected no player to win")
 	}
 }
+
+func TestMinimaxSameBoardDifferentTurn1(t *testing.T) {
+	board := NewBoard()
+	var ai rune = 'X'
+	var gamer rune = 'O'
+
+	board[0][0] = ai 
+	board[0][1] = ai
+	board[1][0] = gamer
+	board[1][1] = gamer
+
+	var score int = minimax(board, ai, gamer, true)
+
+	if score != 10 {
+		t.Fatal("expected cpu to win")
+	}
+}
+
+func TestMinimaxSameBoardDifferentTurn2(t *testing.T) {
+	board := NewBoard()
+	var ai rune = 'X'
+	var gamer rune = 'O'
+
+	board[0][0] = ai 
+	board[0][1] = ai
+	board[1][0] = gamer
+	board[1][1] = gamer
+
+	var score int = minimax(board, ai, gamer, false)
+
+	if score != -10 {
+		t.Fatal("expected player to win")
+	}
+}
+
+func TestMinimaxVoidBoardVerifyPerfectGame(t *testing.T) {
+	board := NewBoard()
+	var ai rune = 'X'
+	var gamer rune = 'O'
+
+	var cpunow bool = true
+	var score int
+	var i int
+
+	for i = 0; i < 9; i++ {
+		score = minimax(board, ai, gamer, cpunow)
+		if i != 8 && score != 10 || score != 0 {
+			t.Fatal("expected the game to continue")
+		}
+		if i == 8 && score != 0 {
+			t.Fatal("expected a tie")
+		}
+		cpunow = !cpunow
+	}
+}
