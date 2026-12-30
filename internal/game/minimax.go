@@ -20,8 +20,20 @@ func BestMove(b Board, cpu, player rune) (Action, bool) {
 	if Winner(b) != ' ' {
 		return Action{}, false
 	}
-	var a Action
-	return a, true
+	
+	bestScore := -100
+	var bestAction Action
+	for _, move := range AvailableMoves(b) {
+	    next := b
+	    ApplyMove(&next, move, cpu)
+	    score := minimax(next, cpu, player, false)
+	    if score > bestScore {
+	        bestScore = score
+	        bestAction = move
+	    }
+	}
+	
+	return bestAction, true
 }
 
 func minimax(b Board, cpu, player rune, cpuTurn bool) int {
