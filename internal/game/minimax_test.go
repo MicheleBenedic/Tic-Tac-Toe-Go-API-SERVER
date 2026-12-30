@@ -223,6 +223,22 @@ func TestMinimaxSameBoardDifferentTurn2(t *testing.T) {
 	}
 }
 
+func TestMinimaxSameBoardDifferentTurn3(t *testing.T) {
+	board := NewBoard()
+	var ai rune = 'X'
+	var gamer rune = 'O'
+
+	board[0][0] = gamer
+	board[0][1] = gamer
+	board[1][0] = ai
+
+	var score int = minimax(board, ai, gamer, true)
+
+	if score != -10 {
+		t.Fatal("expected cpu to block player")
+	}
+}
+
 func TestMinimaxVoidBoardVerifyPerfectGame(t *testing.T) {
 	board := NewBoard()
 	if score := minimax(board, 'X', 'O', true); score != 0 {
