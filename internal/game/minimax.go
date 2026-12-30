@@ -25,18 +25,18 @@ func BestMove(b Board, cpu, player rune) (Action, bool) {
 }
 
 func minimax(b Board, cpu, player rune, cpuTurn bool) int {
-	// 1. Caso base: partita finita? Rispondi subito.
+	// 1. Base case: Is the game over? Return Immediately.
 	if IsGameFinished(b) {
 		return points(b, cpu, player)
 	}
 
-	// 2. Altrimenti: prova ogni mossa e chiedi alla copia.
+	// 2. Otherwise: try every move and ask the copied board.
 	if cpuTurn {
-		best := -100 // il massimo parte dal basso
+		best := -100 // max begins from the bottom
 		for _, move := range AvailableMoves(b) {
-			next := b // copia della board
+			next := b
 			ApplyMove(&next, move, cpu)
-			score := minimax(next, cpu, player, false) // ora tocca al giocatore
+			score := minimax(next, cpu, player, false)
 			if score > best {
 				best = score
 			}
@@ -44,12 +44,12 @@ func minimax(b Board, cpu, player rune, cpuTurn bool) int {
 		return best
 	}
 
-	// 3. Turno del giocatore: simmetrico, col minimo.
-	best := 100 // il massimo parte dal basso
+	// 3. Player's Turn
+	best := 100 // max begins from the top
 	for _, move := range AvailableMoves(b) {
-		next := b // copia della board
+		next := b
 		ApplyMove(&next, move, player)
-		score := minimax(next, cpu, player, true) // ora tocca al giocatore
+		score := minimax(next, cpu, player, true)
 		if score < best {
 			best = score
 		}
