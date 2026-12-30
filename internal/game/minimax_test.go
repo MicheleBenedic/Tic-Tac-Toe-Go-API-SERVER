@@ -194,7 +194,7 @@ func TestMinimaxSameBoardDifferentTurn1(t *testing.T) {
 	var ai rune = 'X'
 	var gamer rune = 'O'
 
-	board[0][0] = ai 
+	board[0][0] = ai
 	board[0][1] = ai
 	board[1][0] = gamer
 	board[1][1] = gamer
@@ -211,7 +211,7 @@ func TestMinimaxSameBoardDifferentTurn2(t *testing.T) {
 	var ai rune = 'X'
 	var gamer rune = 'O'
 
-	board[0][0] = ai 
+	board[0][0] = ai
 	board[0][1] = ai
 	board[1][0] = gamer
 	board[1][1] = gamer
@@ -224,8 +224,8 @@ func TestMinimaxSameBoardDifferentTurn2(t *testing.T) {
 }
 
 func TestMinimaxVoidBoardVerifyPerfectGame(t *testing.T) {
-    board := NewBoard()
-    if score := minimax(board, 'X', 'O', true); score != 0 {
-        t.Fatalf("expected draw with perfect play, got %d", score)
-    }
+	board := NewBoard()
+	if score := minimax(board, 'X', 'O', true); score != 0 {
+		t.Fatalf("expected draw with perfect play, got %d", score)
+	}
 }

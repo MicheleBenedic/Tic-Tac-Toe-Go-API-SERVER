@@ -20,7 +20,7 @@ func minimax(b Board, cpu, player rune, cpuTurn bool) int {
 
 	// 2. Otherwise: try every move and ask the copied board.
 	if cpuTurn {
-		best := -100 // max begins from the bottom
+		best := -100 // min begins from the bottom
 		for _, move := range AvailableMoves(b) {
 			next := b
 			ApplyMove(&next, move, cpu)
@@ -53,17 +53,17 @@ func BestMove(b Board, cpu, player rune) (Action, bool) {
 	if Winner(b) != ' ' {
 		return Action{}, false
 	}
-	
+
 	bestScore := -100
 	var bestAction Action
 	for _, move := range AvailableMoves(b) {
-	    next := b
-	    ApplyMove(&next, move, cpu)
-	    score := minimax(next, cpu, player, false)
-	    if score > bestScore {
-	        bestScore = score
-	        bestAction = move
-	    }
+		next := b
+		ApplyMove(&next, move, cpu)
+		score := minimax(next, cpu, player, false)
+		if score > bestScore {
+			bestScore = score
+			bestAction = move
+		}
 	}
 
 	return bestAction, true
