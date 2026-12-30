@@ -12,30 +12,6 @@ func points(b Board, cpu, player rune) int {
 	return 0
 }
 
-/* both 'cpu' and 'player' paramethers are rune type */
-func BestMove(b Board, cpu, player rune) (Action, bool) {
-	if BoardFull(b) {
-		return Action{}, false
-	}
-	if Winner(b) != ' ' {
-		return Action{}, false
-	}
-	
-	bestScore := -100
-	var bestAction Action
-	for _, move := range AvailableMoves(b) {
-	    next := b
-	    ApplyMove(&next, move, cpu)
-	    score := minimax(next, cpu, player, false)
-	    if score > bestScore {
-	        bestScore = score
-	        bestAction = move
-	    }
-	}
-	
-	return bestAction, true
-}
-
 func minimax(b Board, cpu, player rune, cpuTurn bool) int {
 	// 1. Base case: Is the game over? Return Immediately.
 	if IsGameFinished(b) {
@@ -67,4 +43,28 @@ func minimax(b Board, cpu, player rune, cpuTurn bool) int {
 		}
 	}
 	return best
+}
+
+/* both 'cpu' and 'player' paramethers are rune type */
+func BestMove(b Board, cpu, player rune) (Action, bool) {
+	if BoardFull(b) {
+		return Action{}, false
+	}
+	if Winner(b) != ' ' {
+		return Action{}, false
+	}
+	
+	bestScore := -100
+	var bestAction Action
+	for _, move := range AvailableMoves(b) {
+	    next := b
+	    ApplyMove(&next, move, cpu)
+	    score := minimax(next, cpu, player, false)
+	    if score > bestScore {
+	        bestScore = score
+	        bestAction = move
+	    }
+	}
+
+	return bestAction, true
 }
