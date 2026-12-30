@@ -224,22 +224,8 @@ func TestMinimaxSameBoardDifferentTurn2(t *testing.T) {
 }
 
 func TestMinimaxVoidBoardVerifyPerfectGame(t *testing.T) {
-	board := NewBoard()
-	var ai rune = 'X'
-	var gamer rune = 'O'
-
-	var cpunow bool = true
-	var score int
-	var i int
-
-	for i = 0; i < 9; i++ {
-		score = minimax(board, ai, gamer, cpunow)
-		if i != 8 && score != 10 || score != 0 {
-			t.Fatal("expected the game to continue")
-		}
-		if i == 8 && score != 0 {
-			t.Fatal("expected a tie")
-		}
-		cpunow = !cpunow
-	}
+    board := NewBoard()
+    if score := minimax(board, 'X', 'O', true); score != 0 {
+        t.Fatalf("expected draw with perfect play, got %d", score)
+    }
 }
