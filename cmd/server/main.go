@@ -2,9 +2,15 @@
 package main
 
 import (
-	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/MicheleBenedic/go-ttt/internal/api"
 )
 
 func main() {
-	fmt.Println("Tic-Tac-Toe server starting...")
+	http.HandleFunc("/", api.PrototypeHandler)
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal("Server stopped:", err)
+	}
 }
