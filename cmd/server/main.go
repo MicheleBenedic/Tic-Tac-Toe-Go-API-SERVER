@@ -3,12 +3,14 @@ package main
 
 import (
 	"net/http"
-	// "log"
+	"log"
 
 	"github.com/MicheleBenedic/go-ttt/internal/api"
 )
 
 func main() {
 	http.HandleFunc("/", api.PrototypeHandler)
-	http.ListenAndServe(":8080", nil)
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal("Server stopped:", err)
+	}
 }
