@@ -2,8 +2,8 @@
 package main
 
 import (
-	"net/http"
 	"log"
+	"net/http"
 
 	"github.com/MicheleBenedic/go-ttt/internal/api"
 )
