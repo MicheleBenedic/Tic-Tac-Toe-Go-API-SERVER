@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 
@@ -20,4 +21,12 @@ type ResponseWriter struct {
 
 func PrototypeHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "HI!")
+}
+
+func MoveHandler(w http.ResponseWriter, r *http.Request) {
+	var req Request
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid Request", http.StatusBadRequest)
+		return
+	}
 }
